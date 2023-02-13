@@ -127,7 +127,7 @@ public void Chaos_EffectName_START(){
 
 ## RESET
 This function is called when your effect's duration has expired, but will also be called during round ends, round starts, map loads, and plugin restarts. The `ResetType` parameter is a bitflag that usually will hold two of the following flags when it's reset:
-```php
+```c
 #define RESET_COMMAND    		(1 << 0) /** Chaos was disabled via command or menu - resetting effects */
 #define RESET_EXPIRED    		(1 << 0) /** Effect timer has expired */
 #define RESET_ROUNDSTART        (1 << 1) /** Round start */
