@@ -1,9 +1,14 @@
 # Setting up your effect
-Start template:
+Starte template:
 ```c
+/*
+    Effect by <your name here>
+*/
+
 public void Chaos_EffectName(EffectData effect){
     
 }
+
 
 public void Chaos_EffectName_INIT(){
     
