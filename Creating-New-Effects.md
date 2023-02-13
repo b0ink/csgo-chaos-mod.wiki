@@ -1,6 +1,8 @@
 `# Setting up your effect
 Starter template:
 ```php
+#pragma semicolon 1
+
 /*
     Effect by <your name here>
 */
