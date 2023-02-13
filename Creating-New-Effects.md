@@ -31,7 +31,7 @@ public void Chaos_EffectName_RESET(){
 ```
 The minimum requirement to have your effect run is the `Chaos_EffectName` and `Chaos_EffectName_START` function.
 
-## Setup
+## SETUP
 ```c
 public void Chaos_EffectName(EffectData effect){
     effect.Title = "Effect Name";
@@ -190,6 +190,33 @@ public void Chaos_EffectName_OnEntityCreated(int ent, const char[] classname)
 ### OnEntityDestroyed
 ```c
 public void Chaos_EffectName_OnEntityDestroyed(int ent)
+```
+
+# Adding your effect
+
+## Translations
+Add the following to `addons/sourcemod/translations/chaos.phrases.txt`.
+```json
+"Chaos_EffectName"
+{
+	"en"    "Effect Name"
+}
+```
+If translations are missing on the server, the `effect.Title` will be used by the plugin
+
+## Including your effect
+Include your `EffectName.sp` inside of `addons/sourcemod/scripting/Effects/EffectsList.sp`
+```c
+#include "Effects/Player/EffectName.sp"
+```
+Ensure that the contents of `EffectsList.sp` is sorted alphabetically in descending order.\
+Add the name of your function to `addons/sourcemod/scripting/Effects/EffectNames.sp`. This is used to call your function and add your effect.
+```c
+"Chaos_EffectName",
+```
+This should match the name of your function that sets up your effect:
+```c
+public void Chaos_EffectName(EffectData effect)
 ```
 
 
