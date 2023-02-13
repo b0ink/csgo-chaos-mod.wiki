@@ -108,9 +108,19 @@ Currently all effects that change the player's model hold the "playermodel" flag
 
 ## INIT
 When the plugin is loaded, all effects are parsed and loaded during the `OnPluginStart` forward, where the effect's `INIT` function is called, if it exists. This means the `INIT` functions can be used to HookEvents(), as it will only be called once.
+```c
+public void Chaos_EffectName_INIT(){
+    HookEvent("weapon_fire", Chaos_EffectName_Event_WeaponFire);
+}
+```
 
 ## START
 This function is called when your effect is triggered. Here you can run everything you need to start your effect. In some cases you may need to define a `bool EffectName = false` to keep track if your effect is active in other other functions such as OnGameFrame, OnPlayerRunCmd, etc. Set it to true in your START function.
+```c
+public void Chaos_EffectName_START(){
+    EffectName = true;
+}
+```
 
 ## RESET
 This function is called when your effect's duration has expired, but will also be called during round ends, round starts, map loads, and plugin restarts. The `ResetType` parameter is a bitflag that usually will hold two of the following flags when it's reset:
@@ -139,55 +149,53 @@ For example, at the end of the Knife Fight effect, it forces all players to swit
 
 ## Conditions
 If this functions is defined, it will be used as the last and final check before running the effect. Returning `true` will run the effect, and returning `false` will skip to find a new effect. For example, if your effect relies on a C4, you might want to check that the game mode actually uses a C4. A [helper](https://github.com/b0ink/csgo-chaos-mod/blob/main/addons/sourcemod/scripting/Helpers.sp) function is available to check this and can be used like this:
+
+You can also use the Conditions function to determine if you want your effect to run earlier or later in the round. For example, the `Teleport all players back to spawn` effect contains a condition that prevents it from running too early in the round.
 ```c
 public bool Chaos_EffectName_Conditions(bool EffectRunRandomly)
 {
-    if(IsHostageMap()) return false;
-	if(!GameModeUsesC4()) return false;
+    /* Will always block the effect from running if it returns false */
+    if(IsHostageMap() || !GameModeUsesC4()) return false;
+
+    /* Will only block the effect from running if it's been called randomly, but will not be blocked if run through the menu manually */
+	if(GetRoundTime() <= 15 && EffectRunRandomly) return false;
     return true;
 }
 ```
-You can also use the Conditions function to determine if you want your effect to run earlier or later in the round. For example, the `Teleport all players back to spawn` effect contains a condition that prevents it from running too early in the round.
 
-```
-public bool Chaos_ResetSpawns_Conditions(bool EffectRunRandomly){
-	if(GetRoundTime() <= 15 && EffectRunRandomly) return false;
-	return true;
-}
-```
 ### The EffectRunRandomly parameter
 The Conditions function is also called when selecting an effect through the !chaos menu. If the conditions function returns false, the effect is greyed-out in the menu and you won't able to run it. This means you might not want to enforce the round time condition when running the effect manually from a menu. The `EffectRunRandomly` parameter is only true when the effect is generated randomly (automatically through the 15 second interval timer). So you should wrap "loose" checks with the EffectRunRandomly boolean, and leave stricter checks such as ensuring that a model is pre-cached.
 
-## Additional Forwards
+# Additional Forwards
 
-### OnMapStart
+## OnMapStart
 ```c
 public void Chaos_EffectName_OnMapStart()
 ```
 Same as the `OnMapStart` forward, this function is called at the same time and should be used to precache models and materials, and adding files to the downloads table.
 
-### OnPlayerSpawn
+## OnPlayerSpawn
 ```c
 public void Chaos_EffectName_OnPlayerSpawn(int client)
 ```
 This function is called 0.2 seconds after a player spawns WHILE your effect is active. If you need to hook player spawns while your effect is not active, you can hook the "player_spawn" event in your INIT function.
 
-### OnPlayerRunCmd
+## OnPlayerRunCmd
 ```c
 public void Chaos_EffectName_OnPlayerRunCmd(int client, int &buttons, int &iImpulse, float fVel[3], float fAngles[3], int &iWeapon, int &iSubType, int &iCmdNum, int &iTickCount, int &iSeed, int mouse[2])
 ```
 
-### OnGameFrame
+## OnGameFrame
 ```c
 public void Chaos_EffectName_OnGameFrame()
 ```
 
-### OnEntityCreated
+## OnEntityCreated
 ```c
 public void Chaos_EffectName_OnEntityCreated(int ent, const char[] classname)
 ```
 
-### OnEntityDestroyed
+## OnEntityDestroyed
 ```c
 public void Chaos_EffectName_OnEntityDestroyed(int ent)
 ```
