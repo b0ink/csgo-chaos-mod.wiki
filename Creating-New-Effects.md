@@ -26,7 +26,15 @@ public void Chaos_EffectName_RESET(){
 ```
 The minimum requirement to have your function run is the `Chaos_EffectName` and `Chaos_EffectName_START` function.
 
-## Chaos_EffectName(EffectData effect)
+## Setup
+```c
+public void Chaos_EffectName(EffectData effect){
+    effect.Title = "Effect Name";
+    effect.Duration = 30;
+
+    //...
+}
+```
 Configurable options in the `effect` object. If the option is not used, assume the default is used.
 
 ### Title
