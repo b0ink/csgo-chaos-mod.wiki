@@ -1,6 +1,6 @@
-# Setting up your effect
-Starte template:
-```c
+`# Setting up your effect
+Starter template:
+```php
 /*
     Effect by <your name here>
 */
@@ -109,7 +109,7 @@ Currently all effects that change the player's model hold the "playermodel" flag
 
 ## INIT
 When the plugin is loaded, all effects are parsed and loaded during the `OnPluginStart` forward, where the effect's `INIT` function is called, if it exists. This means the `INIT` functions can be used to HookEvents(), as it will only be called once.
-```c
+```php
 public void Chaos_EffectName_INIT(){
     HookEvent("weapon_fire", Chaos_EffectName_Event_WeaponFire);
 }
@@ -117,7 +117,7 @@ public void Chaos_EffectName_INIT(){
 
 ## START
 This function is called when your effect is triggered. Here you can run everything you need to start your effect. In some cases you may need to define a `bool EffectName = false` to keep track if your effect is active in other other functions such as OnGameFrame, OnPlayerRunCmd, etc. Set it to true in your START function.
-```c
+```php
 public void Chaos_EffectName_START(){
     EffectName = true;
 }
@@ -125,7 +125,7 @@ public void Chaos_EffectName_START(){
 
 ## RESET
 This function is called when your effect's duration has expired, but will also be called during round ends, round starts, map loads, and plugin restarts. The `ResetType` parameter is a bitflag that usually will hold two of the following flags when it's reset:
-```c
+```php
 #define RESET_COMMAND    		(1 << 0) /** Chaos was disabled via command or menu - resetting effects */
 #define RESET_EXPIRED    		(1 << 0) /** Effect timer has expired */
 #define RESET_ROUNDSTART        (1 << 1) /** Round start */
@@ -135,7 +135,7 @@ This function is called when your effect's duration has expired, but will also b
 
 To check if a flag is found in ResetType, you can use:
 
-```c
+```php
 public void Chaos_EffectName_RESET(int ResetType){
     if(ResetType & RESET_EXPIRED){
 
@@ -152,7 +152,7 @@ For example, at the end of the Knife Fight effect, it forces all players to swit
 If this functions is defined, it will be used as the last and final check before running the effect. Returning `true` will run the effect, and returning `false` will skip to find a new effect. For example, if your effect relies on a C4, you might want to check that the game mode actually uses a C4. A [helper](https://github.com/b0ink/csgo-chaos-mod/blob/main/addons/sourcemod/scripting/Helpers.sp) function is available to check this and can be used like this:
 
 You can also use the Conditions function to determine if you want your effect to run earlier or later in the round. For example, the `Teleport all players back to spawn` effect contains a condition that prevents it from running too early in the round.
-```c
+```php
 public bool Chaos_EffectName_Conditions(bool EffectRunRandomly)
 {
     /* Will always block the effect from running if it returns false */
@@ -170,34 +170,34 @@ The Conditions function is also called when selecting an effect through the !cha
 # Additional Forwards
 
 ## OnMapStart
-```c
+```php
 public void Chaos_EffectName_OnMapStart()
 ```
 Same as the `OnMapStart` forward, this function is called at the same time and should be used to precache models and materials, and adding files to the downloads table.
 
 ## OnPlayerSpawn
-```c
+```php
 public void Chaos_EffectName_OnPlayerSpawn(int client)
 ```
 This function is called 0.2 seconds after a player spawns WHILE your effect is active. If you need to hook player spawns while your effect is not active, you can hook the "player_spawn" event in your INIT function.
 
 ## OnPlayerRunCmd
-```c
+```php
 public void Chaos_EffectName_OnPlayerRunCmd(int client, int &buttons, int &iImpulse, float fVel[3], float fAngles[3], int &iWeapon, int &iSubType, int &iCmdNum, int &iTickCount, int &iSeed, int mouse[2])
 ```
 
 ## OnGameFrame
-```c
+```php
 public void Chaos_EffectName_OnGameFrame()
 ```
 
 ## OnEntityCreated
-```c
+```php
 public void Chaos_EffectName_OnEntityCreated(int ent, const char[] classname)
 ```
 
 ## OnEntityDestroyed
-```c
+```php
 public void Chaos_EffectName_OnEntityDestroyed(int ent)
 ```
 
@@ -215,15 +215,18 @@ If translations are missing on the server, the `effect.Title` will be used by th
 
 ## Including your effect
 Include your `EffectName.sp` inside of `addons/sourcemod/scripting/Effects/EffectsList.sp`
-```c
+```php
 #include "Effects/Player/EffectName.sp"
 ```
 Ensure that the contents of `EffectsList.sp` is sorted alphabetically in descending order.\
 Add the name of your function to `addons/sourcemod/scripting/Effects/EffectNames.sp`. This is used to call your function and add your effect.
-```c
+```php
 "Chaos_EffectName",
 ```
 This should match the name of your function that sets up your effect:
-```c
+```php
 public void Chaos_EffectName(EffectData effect)
 ```
+
+
+`
