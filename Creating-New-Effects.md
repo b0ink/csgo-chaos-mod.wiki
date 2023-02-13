@@ -81,19 +81,19 @@ effect.IsMetaEffect = false;
 ```
 Used to flag the effect as a "Meta" effect, which holds a rare chance of spawning, and is displayed as a yellow effect in the HUD.
 
-### AddAlias()
+### AddAlias
 ```
 effect.AddAlias("Knife");
 ```
 This will allow your effect to show up on the !effect menu. By default, `Chaos_EffectName` and your effect's title, or any sub-string of either, will show up in the menu if used with !effect. In the example above, using `!effect knife` in chat will list your effect in the menu. You can add as many aliases as you'd like to help assist server owners find your effect.
 
-### IncompatibleWith()
+### IncompatibleWith
 ```
 effect.IncompatibleWith("Chaos_DifferentEffectName");
 ```
 This will prevent your effect from being triggered while the other effect is active. This will also prevent that effect from being triggered while yours is already active.
 
-### - .AddFlag()
+### AddFlag
 ```
 effect.AddFlag("playermodel");
 ```
