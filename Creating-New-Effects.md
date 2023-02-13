@@ -43,36 +43,35 @@ public void Chaos_EffectName(EffectData effect){
 Configurable options in the `effect` object. If the option is not used, assume the default is used.
 
 ### Title
-```
-[String] [Required]
+`[String] [Required]`
+```c
 effect.Title = "Effect Name";
 ```
 Forces a default name for the effect. This name will also match the entry added into the `chaos.phrases.txt` translation file that would overwrite the plugin's setting.
 
 ### Duration
-```
-[Int] [Default: 30]
+`[Int] [Default: 30]`
+```c
 effect.Duration = 30;
 ```
 Default duration of the effect. The standard is 30 seconds, but should be reduced if the effect is overpowered. Eg. the `Blind All Players` effect is set to 7 seconds. The `Spawn Chickens` effects are 45 seconds long. If the effect does not have a reset/expiry, you can skip this line, but must set `HasNoDuration` to `true`.
 
 ### HasNoDuration
-```
-[Bool] [Default: false]
+`[Bool] [Default: false]`
+```c
 effect.HasNoDuration = true;
 ```
 Indicates that the effect has no duration, and will not show a timer bar in the HUD. Will also ignore and _RESET() functions.
 
 ### OverrideDuration
-```
-[Bool] [Default: false]
+`[Bool] [Default: false]`
+```c
 effect.OverrideDuration = true;
 ```
 Prevents server owners from adjusting the effect's duration, and locks in `effect.Duration`. 
 
 ### HasCustomAnnouncement
-```
-[Bool] [Default: false]
+```c
 effect.HasCustomAnnouncement = true;
 ```
 Setting this to true will prevent the plugin from automatically "Announcing" the effect once it is triggered. This ideally should only be used in effects that have no duration. You can then use the following to call it in your _START() function:
@@ -80,26 +79,27 @@ Setting this to true will prevent the plugin from automatically "Announcing" the
 AnnounceChaos(GetChaosTitle("Chaos_EffectName"), -1.0);
 ```
 ### IsMetaEffect
-```
-[Bool] [Default: false]
+
+`[Bool] [Default: false]`
+```c
 effect.IsMetaEffect = false;
 ```
 Used to flag the effect as a "Meta" effect, which holds a rare chance of spawning, and is displayed as a yellow effect in the HUD.
 
 ### AddAlias
-```
+```c
 effect.AddAlias("Knife");
 ```
 This will allow your effect to show up on the !effect menu. By default, `Chaos_EffectName` and your effect's title, or any sub-string of either, will show up in the menu if used with !effect. In the example above, using `!effect knife` in chat will list your effect in the menu. You can add as many aliases as you'd like to help assist server owners find your effect.
 
 ### IncompatibleWith
-```
+```c
 effect.IncompatibleWith("Chaos_DifferentEffectName");
 ```
 This will prevent your effect from being triggered while the other effect is active. This will also prevent that effect from being triggered while yours is already active.
 
 ### AddFlag
-```
+```c
 effect.AddFlag("playermodel");
 ```
 There are multiple different groups of effects that would be incompatible with each other, for example any effects that change the player's model. Instead of using `.IncompatibleWith()` multiple times for every effect, in all effects that change player models, a custom "flag" cam be used that will prevent any other effects from running, if they hold the same flag.
