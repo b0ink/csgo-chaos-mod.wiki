@@ -1,5 +1,5 @@
 # Setting up your effect
-Start with this template:
+Start template:
 ```c
 public void Chaos_EffectName(EffectData effect){
     
@@ -24,7 +24,7 @@ public void Chaos_EffectName_RESET(){
     
 }
 ```
-The minimum requirement to have your function run is the `Chaos_EffectName` and `Chaos_EffectName_START` function.
+The minimum requirement to have your effect run is the `Chaos_EffectName` and `Chaos_EffectName_START` function.
 
 ## Setup
 ```c
