@@ -1,4 +1,4 @@
-`# Setting up your effect
+# Setting up your effect
 Starter template:
 ```php
 #pragma semicolon 1
@@ -217,18 +217,15 @@ If translations are missing on the server, the `effect.Title` will be used by th
 
 ## Including your effect
 Include your `EffectName.sp` inside of `addons/sourcemod/scripting/Effects/EffectsList.sp`
-```php
+```c
 #include "Effects/Player/EffectName.sp"
 ```
 Ensure that the contents of `EffectsList.sp` is sorted alphabetically in descending order.\
 Add the name of your function to `addons/sourcemod/scripting/Effects/EffectNames.sp`. This is used to call your function and add your effect.
-```php
+```c
 "Chaos_EffectName",
 ```
 This should match the name of your function that sets up your effect:
 ```php
 public void Chaos_EffectName(EffectData effect)
 ```
-
-
-`
