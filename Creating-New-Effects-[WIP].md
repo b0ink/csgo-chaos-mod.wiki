@@ -31,7 +31,7 @@ public void Chaos_EffectName_RESET(){
     
 }
 ```
-The minimum requirement to have your effect run is the `Chaos_EffectName` and `Chaos_EffectName_START` function.
+The minimum requirement to have your effect run is the `Chaos_EffectName` function and a minimum of at least ONE forward, eg `_START(), _RESET(), _OnPlayerRunCmd(), etc.`
 
 ## SETUP
 ```php
@@ -170,6 +170,7 @@ public bool Chaos_EffectName_Conditions(bool EffectRunRandomly)
 The Conditions function is also called when selecting an effect through the !chaos menu. If the conditions function returns false, the effect is greyed-out in the menu and you won't able to run it. This means you might not want to enforce the round time condition when running the effect manually from a menu. The `EffectRunRandomly` parameter is only true when the effect is generated randomly (automatically through the 15 second interval timer). So you should wrap "loose" checks with the EffectRunRandomly boolean, and leave stricter checks such as ensuring that a model is pre-cached.
 
 # Additional Forwards
+These forwards will only be triggered if the effect is active. Use `effect.RunForwardWhileInactive("OnGameFrame")` to force it to run while the effect is not active.
 
 ## OnMapStart
 ```php
@@ -187,21 +188,26 @@ This function is called 0.2 seconds after a player spawns WHILE your effect is a
 ```php
 public void Chaos_EffectName_OnPlayerRunCmd(int client, int &buttons, int &iImpulse, float fVel[3], float fAngles[3], int &iWeapon, int &iSubType, int &iCmdNum, int &iTickCount, int &iSeed, int mouse[2])
 ```
+This forward will only run while the effect is active.
 
 ## OnGameFrame
 ```php
 public void Chaos_EffectName_OnGameFrame()
 ```
+This forward will only run while the effect is active.
 
 ## OnEntityCreated
 ```php
 public void Chaos_EffectName_OnEntityCreated(int ent, const char[] classname)
 ```
+This forward will only run while the effect is active.
 
 ## OnEntityDestroyed
 ```php
 public void Chaos_EffectName_OnEntityDestroyed(int ent)
 ```
+This forward will only run while the effect is active.
+
 
 # Adding your effect
 
