@@ -130,9 +130,9 @@ This function is called when your effect's duration has expired, but will also b
 ```c
 #define RESET_COMMAND    		(1 << 0) /** Chaos was disabled via command or menu - resetting effects */
 #define RESET_EXPIRED    		(1 << 1) /** Effect timer has expired */
-#define RESET_ROUNDSTART        (1 << 1) /** Round start */
-#define RESET_ROUNDEND          (1 << 2) /** Round End */
-#define RESET_PLUGINEND         (1 << 3) /** Plugin was unloaded */
+#define RESET_ROUNDSTART        (1 << 2) /** Round start */
+#define RESET_ROUNDEND          (1 << 3) /** Round End */
+#define RESET_PLUGINEND         (1 << 4) /** Plugin was unloaded */
 ```
 
 To check if a flag is found in ResetType, you can use:
