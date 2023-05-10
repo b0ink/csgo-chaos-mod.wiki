@@ -40,9 +40,10 @@ public void Chaos_EffectName(EffectData effect){
     effect.Duration = 30;
 
     //...
+    HookEvent("weapon_fire", Chaos_EffectName_Event_WeaponFire);
 }
 ```
-Configurable options in the `effect` object. If the option is not used, assume the default is used.
+Configurable options in the `effect` object. If the option is not used, assume the default is used. These functions are called during OnPluginStart, meaning you can also hook events here, as it is only run once.
 
 ### Title
 `[String] [Required]`
@@ -107,15 +108,6 @@ effect.AddFlag("playermodel");
 ```
 There are multiple different groups of effects that would be incompatible with each other, for example any effects that change the player's model. Instead of using `.IncompatibleWith()` multiple times for every effect, in all effects that change player models, a custom "flag" cam be used that will prevent any other effects from running, if they hold the same flag.
 Currently all effects that change the player's model hold the "playermodel" flag. This means no effects will overlap in changing the player model, and that the active effect will reset to original player models before a different one of the same flag is allowed to be triggered.
-
-
-## INIT
-When the plugin is loaded, all effects are parsed and loaded during the `OnPluginStart` forward, where the effect's `INIT` function is called, if it exists. This means the `INIT` functions can be used to HookEvents(), as it will only be called once.
-```php
-public void Chaos_EffectName_INIT(){
-    HookEvent("weapon_fire", Chaos_EffectName_Event_WeaponFire);
-}
-```
 
 ## START
 This function is called when your effect is triggered. Here you can run everything you need to start your effect. In some cases you may need to define a `bool EffectName = false` to keep track if your effect is active in other other functions such as OnGameFrame, OnPlayerRunCmd, etc. Set it to true in your START function.
