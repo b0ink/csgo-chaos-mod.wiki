@@ -12,11 +12,6 @@ public void Chaos_EffectName(EffectData effect){
 }
 
 
-public void Chaos_EffectName_INIT(){
-    
-}
-
-
 public void Chaos_EffectName_OnMapStart(){
     
 }
